@@ -1,0 +1,16 @@
+{% extends 'events/base.html' %}
+{% block title %}{% if mode == 'register' %}Create account{% else %}Sign in{% endif %} — EventHub{% endblock %}
+{% block content %}
+<section class="auth panel">
+<h1>{% if mode == 'register' %}Create account{% else %}Welcome back{% endif %}</h1>
+<p class="muted">{% if mode == 'register' %}Join events on your campus.{% else %}Sign in to manage your registrations.{% endif %}</p>
+<form id="auth-form" data-mode="{{ mode }}">
+{% if mode == 'register' %}<label for="name">Full name</label><input id="name" name="name" autocomplete="name" maxlength="150" required>{% endif %}
+<label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="150" required>
+<label for="password">Password</label><input id="password" name="password" type="password" maxlength="128" {% if mode == 'register' %}minlength="8" autocomplete="new-password"{% else %}autocomplete="current-password"{% endif %} required>
+{% if mode == 'register' %}<p class="muted small-text">Use at least 8 characters and avoid common passwords.</p>{% endif %}
+<button class="button full" type="submit">{% if mode == 'register' %}Create account{% else %}Sign in{% endif %}</button>
+</form>
+<p class="muted">{% if mode == 'register' %}Already registered? <a href="{% url 'login' %}">Sign in</a>{% else %}New to EventHub? <a href="{% url 'register' %}">Create an account</a>{% endif %}</p>
+</section>
+{% endblock %}

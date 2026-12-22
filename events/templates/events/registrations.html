@@ -1,0 +1,15 @@
+{% extends 'events/base.html' %}
+{% block title %}My registrations — EventHub{% endblock %}
+{% block content %}
+<section class="content">
+<div class="heading"><div><h1>My registrations</h1><p class="muted">Manage the events you've signed up for.</p></div><a class="button secondary" href="{% url 'events' %}">Browse events</a></div>
+<div class="list">
+{% for registration in registrations %}
+<article class="panel list-item" data-registration-card>
+<div><span class="badge">Confirmed</span><h2>{{ registration.event.name }}</h2><p class="muted">{{ registration.event.date|date:'d M Y' }} · {{ registration.event.venue }} · {% if registration.event.days_until < 0 %}Past event{% elif registration.event.days_until == 0 %}Today{% else %}{{ registration.event.days_until }} day{{ registration.event.days_until|pluralize }} left{% endif %}</p></div>
+<button class="button secondary" type="button" data-cancel="{{ registration.pk }}">Cancel registration</button>
+</article>
+{% empty %}<article class="panel empty"><h2>No registrations yet</h2><p class="muted">Browse events to find your next activity.</p><a class="button" href="{% url 'events' %}">Explore events</a></article>{% endfor %}
+</div>
+</section>
+{% endblock %}

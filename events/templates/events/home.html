@@ -1,0 +1,15 @@
+{% extends 'events/base.html' %}
+{% block title %}EventHub — College Events{% endblock %}
+{% block content %}
+<section class="hero">
+
+<h1>Discover &amp; join<br>college events.</h1>
+<p>Find upcoming workshops, talks and competitions. Register in seconds and manage your plans in one place.</p>
+<a class="button" href="{% url 'events' %}">Browse events &rarr;</a>
+</section>
+<section class="content feature-grid">
+<article class="panel"><h2>Explore events</h2><p>Find upcoming activities by name or venue.</p></article>
+<article class="panel"><h2>Easy registration</h2><p>Register online and get a confirmation notification.</p></article>
+<article class="panel"><h2>Stay organized</h2><p>Review your registrations and manage your schedule.</p></article>
+</section>
+{% endblock %}

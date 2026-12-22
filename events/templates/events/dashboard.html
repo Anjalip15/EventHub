@@ -1,0 +1,34 @@
+{% extends 'events/base.html' %}
+{% block title %}Admin dashboard — EventHub{% endblock %}
+{% block content %}
+<section class="content">
+<div class="heading"><div><h1>Admin dashboard</h1><p class="muted">Manage events and view attendance.</p></div><a class="button secondary" href="{% url 'events' %}">View public events</a></div>
+<div class="feature-grid stats">
+<article class="panel"><p>Participants</p><strong>{{ total_users }}</strong></article>
+<article class="panel"><p>Events</p><strong>{{ total_events }}</strong></article>
+<article class="panel"><p>Registrations</p><strong>{{ total_registrations }}</strong></article>
+</div>
+<section class="panel form-panel" id="event-editor">
+<h2 id="editor-title">Create event</h2>
+<form id="event-form">
+<div class="form-grid"><div><label for="name">Event name</label><input id="name" name="name" maxlength="160" required></div>
+<div><label for="date">Date</label><input id="date" name="date" type="date" min="{{ today }}" required></div>
+<div><label for="venue">Venue</label><input id="venue" name="venue" maxlength="200" required></div></div>
+<label for="description">Description</label><textarea id="description" name="description" maxlength="3000" rows="4"></textarea>
+<div class="actions"><button type="submit" class="button" id="save-event">Create event</button><button type="button" class="button secondary" id="cancel-edit" hidden>Cancel edit</button></div>
+</form></section>
+<h2 class="section-title">All events</h2>
+<div class="list">
+{% for event in events %}
+<article class="panel list-item">
+<div><h3>{{ event.name }}</h3><p class="muted">{{ event.date|date:'d M Y' }} · {{ event.venue }} · {{ event.attendee_count }} registrations</p></div>
+<div class="actions"><button type="button" class="button secondary" data-edit="{{ event.pk }}">Edit</button><button type="button" class="button danger" data-delete="{{ event.pk }}">Delete</button></div>
+</article>
+{% empty %}<div class="panel empty muted">No events created.</div>{% endfor %}
+</div>
+<h2 class="section-title">Registered participants</h2>
+<div class="panel table-wrap"><table><thead><tr><th>Participant</th><th>Email</th><th>Event</th><th>Registered</th></tr></thead><tbody>
+{% for registration in registrations %}<tr><td>{{ registration.user.first_name|default:registration.user.username }}</td><td>{{ registration.user.email }}</td><td>{{ registration.event.name }}</td><td>{{ registration.created_at|date:'d M Y' }}</td></tr>{% empty %}<tr><td colspan="4" class="muted">No registrations yet.</td></tr>{% endfor %}
+</tbody></table></div>
+</section>
+{% endblock %}
